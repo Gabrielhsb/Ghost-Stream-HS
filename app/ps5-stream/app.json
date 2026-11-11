@@ -1,0 +1,25 @@
+{
+  "$schema": "../../ps5-react/app.schema.json",
+  "titleId": "PPSA99460",
+  "contentId": "UP9000-PPSA99460_00-GHOSTSTREAM00000",
+  "name": "Ghost Stream",
+  "version": "01.000.000",
+  "render": {
+    "width": 1920,
+    "height": 1080
+  },
+  "surface": {
+    "width": 1920,
+    "height": 1080
+  },
+  "timeoutSeconds": 0,
+  "stage": true,
+  "jsIntrinsics": [
+    "date"
+  ],
+  "networking": true,
+  "filesystemAccess": "console",
+  "resources": [
+    "data"
+  ]
+}
