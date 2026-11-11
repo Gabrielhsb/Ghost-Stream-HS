@@ -28,6 +28,24 @@ const group = {shown: {opacity: 1}, gone: {opacity: 0, transition: {type: 'tween
 
 const box = (left, top, width, height) => ({position: 'absolute', left, top, width, height});
 
+// The rounded plate as rows of rectangles (render px): the straight middle in one, each corner band
+// in thin rows inset to the arc at their outer edge, so the light never leaves the plate.
+const R = Math.round(P.size * 15 / 64);
+const ROWS = 12;
+const CLIPS = (() => {
+  const rows = [[0, R, P.size, P.size - 2 * R]];
+  const h = R / ROWS;
+  for (let i = 0; i < ROWS; i++) {
+    const dy = R - i * h;  // distance of the row's outer edge from the corner centre's line
+    const inset = Math.ceil(R - Math.sqrt(Math.max(0, R * R - dy * dy)));
+    const top = Math.round(i * h), height = Math.round((i + 1) * h) - top;
+    if (P.size - 2 * inset <= 0) continue;
+    rows.push([inset, top, P.size - 2 * inset, height]);                       // top corners
+    rows.push([inset, P.size - top - height, P.size - 2 * inset, height]);     // bottom corners
+  }
+  return rows;
+})();
+
 export function Splash({onDone}) {
   const shown = useRef(Date.now());
   useEffect(() => {
@@ -48,14 +66,17 @@ export function Splash({onDone}) {
             initial={{opacity: 0, y: 8}} animate={{opacity: 1, y: 0}} transition={appear}>
             <Image source={ghost} style={{width: G.width, height: G.height}} />
           </motion.View>
-          {/* The light is clipped to the plate; the plate's own corners are transparent, so the GPU
-              stage shows through them (no corner mask). */}
-          <View className="overflow-hidden" style={{...box(0, 0, P.size, P.size), borderRadius: Math.round(P.size * 15 / 64)}}>
-            <motion.View className="bg-gradient-to-r from-transparent via-white/35 to-transparent"
-              style={box(0, -40, BAND, P.size + 80)}
-              initial={{x: -BAND / PX - 30, rotate: 16}} animate={{x: (P.size + BAND) / PX + 10, rotate: 16}}
-              transition={sweep} />
-          </View>
+          {/* The light stays inside the plate. Clipping only cuts rectangles (a rounded clip came out
+              square on the console), and a corner mask would show over the lit stage, so the same
+              band crosses three rectangles that leave out the rounded corners, all moving together. */}
+          {CLIPS.map(([left, top, width, height]) => (
+            <View key={`${left},${top}`} className="overflow-hidden" style={box(left, top, width, height)}>
+              <motion.View className="bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                style={box(-left, -40 - top, BAND, P.size + 80)}
+                initial={{x: -BAND / PX - 30, rotate: 16}} animate={{x: (P.size + BAND) / PX + 10, rotate: 16}}
+                transition={sweep} />
+            </View>
+          ))}
         </View>
         <motion.View className="mt-[26px]" initial={{opacity: 0, y: 8}} animate={{opacity: 1, y: 0}} transition={word}>
           <Wordmark />
