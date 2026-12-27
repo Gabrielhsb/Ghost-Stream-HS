@@ -4,4 +4,4 @@ export const SMALL_MARK = 48;
 export const WORD_PARTS = {"ghost": [90, 36], "stream": [107, 36], "streamLeft": 94};
 export const BUTTON = 33;
 export const BRAND = {plate: 'signal', glyph: 'signal'};
-export const QR = {size: 328, url: 'https://theghostonline.dev/theghostonline/Ghost-Stream/releases/latest'};
+export const QR = {size: 328, url: 'https://github.com/theghostonline1/Ghost-Stream/releases/latest'};

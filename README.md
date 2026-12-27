@@ -25,7 +25,7 @@ A jailbroken PS5 with Payload Manager. Tested on 13.60.
 ## Install
 
 1. Download `Ghost-Stream-PPSA99460.zip` and `ps5stream-engine.elf` from the
-   [latest release](https://theghostonline.dev/theghostonline/Ghost-Stream/releases/latest).
+   [latest release](https://github.com/theghostonline1/Ghost-Stream/releases/latest).
 2. Upload `ps5stream-engine.elf` in Payload Manager's web page. You don't need
    to run it. The app finds it in `local/ps5stream-engine/` and starts it itself.
 3. Unzip the app and copy the `PPSA99460` folder to `/data/homebrew/` on the
@@ -92,7 +92,7 @@ React's desktop preview without a console.
 
 If Ghost Stream is how you share your games now, you can buy me a coffee.
 
-<a href="https://buymeacoffee.com/theghostonline"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee" height="50"></a> <a href="https://ko-fi.com/theghostonline"><img src="https://theghostonline.dev/assets/img/kofi-button.png" alt="Support on Ko-fi" height="50"></a>
+<a href="https://buymeacoffee.com/theghostonline"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me a Coffee" height="50"></a> <a href="https://ko-fi.com/theghostonline"><img src="https://raw.githubusercontent.com/theghostonline1/.github/main/assets/kofi-button.png" alt="Support on Ko-fi" height="50"></a>
 
 Can't donate? A star or a bug report with your firmware and your settings helps too.
 Every release gets posted on Discord, and it's the quickest place to get help: [#ghost-stream](https://discord.gg/WnNhzrUYE2).

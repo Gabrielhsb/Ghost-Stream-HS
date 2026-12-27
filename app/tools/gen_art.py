@@ -355,7 +355,7 @@ def qr_card(url, path, size=360):
     return side
 
 
-VIEWER_URL = "https://theghostonline.dev/theghostonline/Ghost-Stream/releases/latest"
+VIEWER_URL = "https://github.com/theghostonline1/Ghost-Stream/releases/latest"
 
 
 def preview(path):
