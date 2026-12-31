@@ -105,12 +105,22 @@ def plate_signal(s):
 PLATES = {"signal": plate_signal, "violet": plate_violet}
 
 
-def plate_layer(s, style, radius_k=TILE_RADIUS):
+def sign(body, s):
+    """HS Edition's signature, in the plate's bottom right corner beside the ghost's hem."""
+    f = font("Archivo-ExtraBold", round(s * 6.0 / 64))
+    layer = Image.new("RGBA", body.size, (255, 255, 255, 0))
+    ImageDraw.Draw(layer).text((s * 59.4 / 64, s * 57.8 / 64), "HS", font=f, anchor="rs", fill=(255, 255, 255, 235))
+    return Image.alpha_composite(body, layer)
+
+
+def plate_layer(s, style, radius_k=TILE_RADIUS, signed=True):
     body = PLATES[style](s)
     light = Image.new("L", (s, s), 0)
     ImageDraw.Draw(light).ellipse((-0.25 * s, -0.55 * s, 0.85 * s, 0.45 * s), fill=46)
     light = light.filter(ImageFilter.GaussianBlur(s * 0.12))
     body = Image.composite(Image.new("RGBA", (s, s), (255, 255, 255, 255)), body, light)
+    if signed:
+        body = sign(body, s)
     mask = rounded_mask((s, s), round(s * radius_k)) if radius_k else Image.new("L", (s, s), 255)
     body.putalpha(mask)
     return body, mask
@@ -181,7 +191,7 @@ def shape_layer(s, mask, shadow=True):
 
 def mark(size, style, glyph, radius_k=TILE_RADIUS):
     s = size * SS
-    body, _ = plate_layer(s, style, radius_k)
+    body, _ = plate_layer(s, style, radius_k, signed=size > SMALL_MARK)  # too small to read there
     body = Image.alpha_composite(body, shape_layer(s, ghost_mask(s, glyph)))
     return down(body, (size, size))
 
@@ -218,7 +228,7 @@ def wordmark_parts(px_size):
         ImageDraw.Draw(m).text((0, 0), text, font=f, fill=255)
         return m
 
-    ghost, store = mask("Ghost"), mask("Stream")
+    ghost, store, hs = mask("Ghost"), mask("Stream"), mask("-HS")
     ramp = Image.new("L", store.size)
     for x in range(store.width):
         v = round(255 * (1 - x / max(1, store.width - 1)))
@@ -230,9 +240,10 @@ def wordmark_parts(px_size):
         m = m.resize((round(m.width / s), round(m.height / s)), Image.Resampling.BOX)
         return mask_png(m)
 
-    images = {"word-ghost": png(ghost), "word-stream": png(store), "word-stream-fade": png(fade)}
+    images = {"word-ghost": png(ghost), "word-stream": png(store), "word-stream-fade": png(fade), "word-hs": png(hs)}
     layout = {"ghost": list(images["word-ghost"].size), "stream": list(images["word-stream"].size),
-              "streamLeft": round(ghost_w / s)}
+              "hs": list(images["word-hs"].size), "streamLeft": round(ghost_w / s),
+              "hsLeft": round((ghost_w + probe.textlength("Stream", font=f)) / s)}
     return {"images": images, "layout": layout}
 
 

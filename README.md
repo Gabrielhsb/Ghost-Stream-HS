@@ -1,4 +1,4 @@
-# Ghost Stream HS Edition
+# Ghost Stream-HS
 
 An edition of [Ghost Stream](https://github.com/theghostonline1/Ghost-Stream) by
 **theghostonline**, modified by **HS** in December 2026. Version `1.0.2-HS1`: Ghost
@@ -43,7 +43,7 @@ A jailbroken PS5 with Payload Manager. Tested on 13.60.
 2. Upload `ps5stream-engine.elf` in Payload Manager's web page. You don't need
    to run it. The app finds it in `local/ps5stream-engine/` and starts it itself.
 3. Unzip the app and copy the `PPSA99460` folder to `/data/homebrew/` on the
-   console. ShadowMount+ installs it as a "Ghost Stream HS Edition" tile.
+   console. ShadowMount+ installs it as a "Ghost Stream-HS" tile.
 4. Get the viewer for your computer from the
    [original's release](https://github.com/theghostonline1/Ghost-Stream/releases/latest).
 

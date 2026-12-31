@@ -85,7 +85,7 @@ export function Splash({onDone}) {
       </motion.View>
       <motion.View className="absolute bottom-[36px] left-0 right-0 items-center"
         initial={{opacity: 0}} animate={{opacity: 0.7}} transition={{duration: 0.4, delay: 0.9}}>
-        <Text className="font-semi text-[12px] text-muted tracking-[3px]">{`THEGHOSTONLINE  ·  HS EDITION  ·  v${VERSION}`}</Text>
+        <Text className="font-semi text-[12px] text-muted tracking-[3px]">{`THEGHOSTONLINE  ·  v${VERSION}`}</Text>
       </motion.View>
     </motion.View>
   );

@@ -1,4 +1,4 @@
-# Ghost Stream HS Edition
+# Ghost Stream-HS
 
 Uma edição do [Ghost Stream](https://github.com/theghostonline1/Ghost-Stream), criado
 por **theghostonline** e modificado por **HS** em dezembro de 2026. Versão `1.0.2-HS1`:
@@ -44,7 +44,7 @@ O app aparece em português quando o idioma do PS5 é português.
 2. Envie o `ps5stream-engine.elf` pela página do Payload Manager. Não precisa
    executar: o app encontra o arquivo em `local/ps5stream-engine/` e inicia sozinho.
 3. Descompacte o app e copie a pasta `PPSA99460` para `/data/homebrew/` no console.
-   O ShadowMount+ instala como um bloco "Ghost Stream HS Edition" no menu.
+   O ShadowMount+ instala como um bloco "Ghost Stream-HS" no menu.
 4. Baixe o visualizador do seu computador na
    [página do projeto original](https://github.com/theghostonline1/Ghost-Stream/releases/latest).
 

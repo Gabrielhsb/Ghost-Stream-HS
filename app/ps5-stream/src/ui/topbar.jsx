@@ -12,6 +12,7 @@ import markSmall from '../../assets/mark-small.png';
 import wordGhost from '../../assets/word-ghost.png';
 import wordStream from '../../assets/word-stream.png';
 import wordStreamFade from '../../assets/word-stream-fade.png';
+import wordHs from '../../assets/word-hs.png';
 import {Icon, LiveDot} from './kit.jsx';
 import {COLOR, LIVE, ROSE, VIOLET, px} from '../theme.js';
 
@@ -27,14 +28,15 @@ const RING = ['#ff7a9d', ROSE, '#c04dd8', VIOLET, '#a08aff', '#ff7a9d'];
 const ring = {type: 'conic', width: 3, stops: RING.map((color, i) => ({color, offset: i / (RING.length - 1)}))};
 
 function Brand() {
-  const {ghost, stream, streamLeft} = WORD_PARTS;
+  const {ghost, stream, hs, streamLeft, hsLeft} = WORD_PARTS;
   return (
     <View className="flex-row items-center gap-[12px]">
       <Image source={markSmall} style={{width: SMALL_MARK, height: SMALL_MARK}} />
-      <View style={{width: streamLeft + stream[0], height: ghost[1]}}>
+      <View style={{width: hsLeft + hs[0], height: ghost[1]}}>
         <Image source={wordGhost} style={{position: 'absolute', left: 0, top: 0, width: ghost[0], height: ghost[1], tintColor: COLOR.snow}} />
         <Image source={wordStream} style={{position: 'absolute', left: streamLeft, top: 0, width: stream[0], height: stream[1], tintColor: VIOLET}} />
         <Image source={wordStreamFade} style={{position: 'absolute', left: streamLeft, top: 0, width: stream[0], height: stream[1], tintColor: ROSE}} />
+        <Image source={wordHs} style={{position: 'absolute', left: hsLeft, top: 0, width: hs[0], height: hs[1], tintColor: COLOR.snow}} />
       </View>
     </View>
   );

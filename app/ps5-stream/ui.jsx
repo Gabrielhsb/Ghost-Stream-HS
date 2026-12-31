@@ -23,6 +23,7 @@ export function Wordmark() {
     <View className="flex-row items-end">
       <Text className="font-display text-[46px] text-snow tracking-[-0.5px]">Ghost </Text>
       <Text className="font-display text-[46px] text-rose tracking-[-0.5px]">Stream</Text>
+      <Text className="font-display text-[46px] text-snow tracking-[-0.5px]">-HS</Text>
     </View>
   );
 }
@@ -39,12 +40,12 @@ const GLYPHS = {
   options: word('OPTIONS'),
 };
 
-/** The edition and its version; the engine's too when it isn't the one this app came with. */
+/** The version; the engine's too when it isn't the one this app came with. */
 export function Version({engine}) {
   const other = engine && engine !== VERSION;
   return (
     <View className="flex-row items-center gap-[10px]">
-      <Text className="font-inter text-[14px] text-soft">{`HS Edition v${VERSION}`}</Text>
+      <Text className="font-inter text-[14px] text-soft">{`v${VERSION}`}</Text>
       {other ? <Text className="font-inter text-[14px] text-warn">{`Engine ${engine}`}</Text> : null}
     </View>
   );

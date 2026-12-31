@@ -2,7 +2,7 @@
   "$schema": "../../ps5-react/app.schema.json",
   "titleId": "PPSA99460",
   "contentId": "UP9000-PPSA99460_00-GHOSTSTREAM00000",
-  "name": "Ghost Stream HS Edition",
+  "name": "Ghost Stream-HS",
   "version": "01.000.002",
   "render": {
     "width": 1920,
