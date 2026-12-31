@@ -5,7 +5,7 @@
 //   {phase: 'waiting' | 'ready' | 'starting' | 'live', viewer: {ip} | null, obs: {connected, url} | null,
 //    stream: {codec, encoder, capture, width, height, fps, bitrate, audio, liveSec} | null,
 //    stats: {fps, latencyMs, mbps, linkPct, slicesLost, dropped, frames, encodeMs, rttMs} | null,
-//    history: {fps: [], latency: [], mbps: []}, consoleIp, engineUp, event, start(), stop()}
+//    history: {fps: [], latency: [], mbps: []}, consoleIp, engineUp, engineVersion, event, start(), stop()}
 // On the Mac preview, tools/stub_engine.py answers on the same port.
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {Http, FileSystem} from '@ps5-react/core';
@@ -76,7 +76,7 @@ const EMPTY = {fps: [], latency: [], mbps: []};
 
 export function useStreamEngine(settings) {
   const [state, setState] = useState({phase: 'waiting', viewer: null, obs: null, stream: null, stats: null,
-    consoleIp: null, engineUp: false, history: EMPTY});
+    consoleIp: null, engineUp: false, engineVersion: null, history: EMPTY});
   const [event, setEvent] = useState(null);
   const lastEvent = useRef(0);
   const loading = useRef(false);
@@ -108,7 +108,7 @@ export function useStreamEngine(settings) {
           } : s.phase === 'live' ? prev.history : EMPTY;
           return {phase: s.phase || 'waiting', viewer: s.viewer || null,
             obs: s.obsUrl ? {connected: !!s.obs, url: s.obsUrl} : null, stream: s.stream || null,
-            stats: s.stats || null, consoleIp: hostOf(s.obsUrl), engineUp: true, history};
+            stats: s.stats || null, consoleIp: hostOf(s.obsUrl), engineUp: true, engineVersion: s.version || null, history};
         });
         if (s.event && s.event !== lastEvent.current) {
           lastEvent.current = s.event;
@@ -118,7 +118,7 @@ export function useStreamEngine(settings) {
         if (!alive) return;
         phaseRef.current = 'waiting';
         setState(prev => ({...prev, phase: 'waiting', viewer: null, obs: null, stream: null, stats: null,
-          engineUp: false, history: EMPTY}));
+          engineUp: false, engineVersion: null, history: EMPTY}));
         misses.current += 1;
         if (misses.current >= MISSES_BEFORE_LOAD && !loading.current) {
           loading.current = true; misses.current = 0; await startEngine(); loading.current = false;

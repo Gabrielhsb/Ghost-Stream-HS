@@ -1,4 +1,16 @@
-# Ghost Stream
+# Ghost Stream HS Edition
+
+Uma edição do [Ghost Stream](https://github.com/theghostonline1/Ghost-Stream), criado
+por **theghostonline** e modificado por **HS** em dezembro de 2026. Versão `1.0.2-HS1`:
+Ghost Stream 1.0.2, primeira versão HS. O que mudou:
+
+- Roda no firmware 14.42
+- Fica em português quando o console está em português
+- A versão aparece no app, e `ghoststream-hs.elf` aparece na lista de processos
+
+Ele usa o mesmo ID do original, então substitui o app original. O visualizador do
+computador é o mesmo do original. Daqui para baixo, o texto é do projeto original,
+inclusive os links de doação, que apoiam o autor dele.
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support_this_project-8466FF?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/theghostonline) [![Ko-fi](https://img.shields.io/badge/Ko--fi-8466FF?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/theghostonline) [![Discord](https://img.shields.io/badge/Discord-%23ghost--stream-8466FF?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WnNhzrUYE2)
 
@@ -28,12 +40,13 @@ O app aparece em português quando o idioma do PS5 é português.
 ## Instalação
 
 1. Baixe `Ghost-Stream-PPSA99460.zip` e `ps5stream-engine.elf` da
-   [versão mais recente](https://github.com/theghostonline1/Ghost-Stream/releases/latest).
+   [versão mais recente](../../releases/latest).
 2. Envie o `ps5stream-engine.elf` pela página do Payload Manager. Não precisa
    executar: o app encontra o arquivo em `local/ps5stream-engine/` e inicia sozinho.
 3. Descompacte o app e copie a pasta `PPSA99460` para `/data/homebrew/` no console.
-   O ShadowMount+ instala como um bloco "Ghost Stream" no menu.
-4. Baixe o visualizador do seu computador na mesma página.
+   O ShadowMount+ instala como um bloco "Ghost Stream HS Edition" no menu.
+4. Baixe o visualizador do seu computador na
+   [página do projeto original](https://github.com/theghostonline1/Ghost-Stream/releases/latest).
 
 ## Como usar
 

@@ -25,7 +25,7 @@ from urllib.parse import parse_qs, urlparse
 
 LOCK = threading.Lock()
 STATE = {"viewer": None, "obs": False, "stream": None, "started": 0.0, "event": 0, "eventText": "",
-         "frames": 0, "policy": "auto", "ip": "192.168.1.20"}
+         "frames": 0, "policy": "auto", "version": "1.0.2-HS1", "ip": "192.168.1.20"}
 SIZES = {"2160p": (3840, 2160), "1440p": (2560, 1440), "1080p": (1920, 1080), "720p": (1280, 720)}
 
 
@@ -43,7 +43,7 @@ def phase():
 
 def status():
     p = phase()
-    out = {"version": "1.0.0", "pid": 4242, "phase": p, "policy": STATE["policy"],
+    out = {"version": STATE["version"], "pid": 4242, "phase": p, "policy": STATE["policy"],
            "viewer": {"ip": STATE["viewer"]} if STATE["viewer"] else None, "obs": STATE["obs"],
            "obsUrl": f"http://{STATE['ip']}:9963/stream.ts", "stream": None, "stats": None,
            "event": STATE["event"], "eventText": STATE["eventText"]}
@@ -134,11 +134,13 @@ def main():
     ap.add_argument("--viewer", action="store_true")
     ap.add_argument("--obs", action="store_true")
     ap.add_argument("--ip", default="192.168.1.20")
+    ap.add_argument("--version", default=STATE["version"])
     ap.add_argument("--port", type=int, default=9962)
     a = ap.parse_args()
     STATE["viewer"] = "192.168.1.30" if a.viewer else None
     STATE["obs"] = a.obs
     STATE["ip"] = a.ip
+    STATE["version"] = a.version
     ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()
 
 

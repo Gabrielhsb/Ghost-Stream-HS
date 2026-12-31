@@ -6,7 +6,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {AppRegistry, View, FocusScope, Sound, motion, AnimatePresence} from '@ps5-react/core';
 import {Splash} from './splash.jsx';
-import {Hints} from './ui.jsx';
+import {Hints, Version} from './ui.jsx';
 import {useInterfaceSounds, notify as notifySound} from './sounds.js';
 import {TopBar, TABS} from './src/ui/topbar.jsx';
 import {FocusBridge, focusKey, focusedKey} from './src/ui/focus.jsx';
@@ -97,6 +97,9 @@ function Main({engine, settings, onPick}) {
             </AnimatePresence>
           </View>
         </FocusScope>
+        <View className="absolute left-[64px] bottom-[28px]">
+          <Version engine={engine.engineVersion} />
+        </View>
         <View className="absolute right-[64px] bottom-[22px]">
           <Hints items={hints(inTabs, tab, engine.phase)} />
         </View>

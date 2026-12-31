@@ -43,8 +43,8 @@
 #include "../ps5s_mpegts.h"
 #include "../ps5s_avcap.h"
 
-#define ENGINE_VERSION "1.0.0"
-#define PROCESS_NAME "ghoststream.elf"
+#define ENGINE_VERSION "1.0.2-HS1"  /* same as app/ps5-stream/version.js */
+#define PROCESS_NAME "ghoststream-hs.elf"
 #define API_PORT 9962
 #define OBS_RING_BYTES (64u << 20)  /* 1 s of the top bitrate (400 Mbps) + slack */
 #define OBS_PORT 9963    /* MPEG-TS over HTTP: OBS Media Source http://<ps5>:9963/stream.ts */

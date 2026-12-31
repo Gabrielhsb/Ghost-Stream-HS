@@ -10,6 +10,7 @@ import btnTriangle from './assets/btn-triangle.png';
 import btnSquare from './assets/btn-square.png';
 import {BUTTON} from './art.js';
 import {t} from './strings.js';
+import {VERSION} from './version.js';
 
 export const rise = {
   hidden: {opacity: 0, y: 12},
@@ -37,6 +38,17 @@ const GLYPHS = {
   shoulders: pair('L1', 'R1'),
   options: word('OPTIONS'),
 };
+
+/** The edition and its version; the engine's too when it isn't the one this app came with. */
+export function Version({engine}) {
+  const other = engine && engine !== VERSION;
+  return (
+    <View className="flex-row items-center gap-[10px]">
+      <Text className="font-inter text-[14px] text-soft">{`HS Edition v${VERSION}`}</Text>
+      {other ? <Text className="font-inter text-[14px] text-warn">{`Engine ${engine}`}</Text> : null}
+    </View>
+  );
+}
 
 /** items: [glyph, label] pairs; glyph is cross, circle, triangle, square, shoulders or options. */
 export function Hints({items}) {
