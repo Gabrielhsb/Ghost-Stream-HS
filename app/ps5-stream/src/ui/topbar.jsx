@@ -7,6 +7,7 @@
 import {memo, useEffect, useState} from 'react';
 import {View, Text, Image, FocusScope, Animated, Easing, useAnimatedValue, motion, transitions} from '@ps5-react/core';
 import {SMALL_MARK, WORD_PARTS} from '../../art.js';
+import {t} from '../../strings.js';
 import markSmall from '../../assets/mark-small.png';
 import wordGhost from '../../assets/word-ghost.png';
 import wordStream from '../../assets/word-stream.png';
@@ -66,7 +67,7 @@ const StatusPill = memo(function StatusPill({phase, liveSec}) {
       <View className="flex-row items-center gap-[9px] h-[40px] pl-[14px] pr-[16px] rounded-full border-2"
         style={{backgroundColor: `${LIVE}26`, borderColor: `${LIVE}aa`}}>
         <LiveDot size={10} />
-        <Text className="font-heavy text-[14px] tracking-[2px]" style={{color: '#ffd6de'}}>LIVE</Text>
+        <Text className="font-heavy text-[14px] tracking-[2px]" style={{color: '#ffd6de'}}>{t('LIVE')}</Text>
         <Text className="font-semi text-[14px] text-snow">{duration(liveSec)}</Text>
       </View>
     );
@@ -76,7 +77,7 @@ const StatusPill = memo(function StatusPill({phase, liveSec}) {
   return (
     <View className="flex-row items-center gap-[9px] h-[40px] px-[16px] rounded-full bg-ink/60 border border-white/10">
       <View className="w-[9px] h-[9px] rounded-full" style={{backgroundColor: dot}} />
-      <Text className="font-heavy text-[13px] text-soft tracking-[2px]">{label}</Text>
+      <Text className="font-heavy text-[13px] text-soft tracking-[2px]">{t(label)}</Text>
     </View>
   );
 });
@@ -103,7 +104,7 @@ const Tab = memo(function Tab({tab, open, onFocus, onBlur, onEnter}) {
     <View focusKey={`tab:${tab.key}`} autoFocus={tab.key === TABS[0].key} onFocus={() => onFocus(tab.key)} onBlur={() => onBlur(tab.key)}
       onPress={onEnter} className="h-[42px] flex-row items-center justify-center gap-[8px]" style={{width: px(TAB_W)}}>
       <Icon name={tab.icon} size={18} color={open ? COLOR.white : COLOR.muted} />
-      <Text className={open ? 'font-semi text-[15px] text-white' : 'font-semi text-[15px] text-muted'}>{tab.label}</Text>
+      <Text className={open ? 'font-semi text-[15px] text-white' : 'font-semi text-[15px] text-muted'}>{t(tab.label)}</Text>
     </View>
   );
 });
@@ -112,7 +113,7 @@ export const TopBar = memo(function TopBar({tab, inTabs, onSelect, onEnter, phas
   const [focused, setFocused] = useState(null);
   const enter = key => { setFocused(key); onSelect(key); };
   const leave = key => setTimeout(() => setFocused(current => (current === key ? null : current)), 0);
-  const index = Math.max(0, TABS.findIndex(t => t.key === tab));
+  const index = Math.max(0, TABS.findIndex(item => item.key === tab));
   return (
     <>
       <View className="absolute left-0 right-0 top-0 h-[120px] bg-gradient-to-b from-ink/80 via-ink/35 to-transparent" pointerEvents="none" />
@@ -125,8 +126,8 @@ export const TopBar = memo(function TopBar({tab, inTabs, onSelect, onEnter, phas
               initial={false} animate={{x: index * STEP}} transition={transitions.focus}>
               <Pill focused={Boolean(focused) && inTabs} />
             </motion.View>
-            {TABS.map(t => (
-              <Tab key={t.key} tab={t} open={t.key === tab} onFocus={enter} onBlur={leave} onEnter={onEnter} />
+            {TABS.map(item => (
+              <Tab key={item.key} tab={item} open={item.key === tab} onFocus={enter} onBlur={leave} onEnter={onEnter} />
             ))}
           </View>
         </FocusScope>
