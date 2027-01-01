@@ -33,14 +33,15 @@ codificador de vídeo do próprio console, então o jogo roda como sempre.
 
 ## Requisitos
 
-Um PS5 com jailbreak e o Payload Manager. Testado no 13.60.
+Um PS5 com jailbreak e o Payload Manager. O original foi testado no 13.60, e
+esta edição no 14.42.
 
 O app aparece em português quando o idioma do PS5 é português.
 Para trocar, vá em Ajustes > Idioma.
 
 ## Instalação
 
-1. Baixe `Ghost-Stream-PPSA99460.zip` e `ps5stream-engine.elf` da
+1. Baixe `Ghost-Stream-HS-1.0.2-HS1.zip` e `ps5stream-engine.elf` da
    [versão mais recente](../../releases/latest).
 2. Envie o `ps5stream-engine.elf` pela página do Payload Manager. Não precisa
    executar: o app encontra o arquivo em `local/ps5stream-engine/` e inicia sozinho.

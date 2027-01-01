@@ -34,11 +34,12 @@ capture and video encoder, so your game runs as it normally does.
 
 ## Requirements
 
-A jailbroken PS5 with Payload Manager. Tested on 13.60.
+A jailbroken PS5 with Payload Manager. The original was tested on 13.60, this
+edition on 14.42.
 
 ## Install
 
-1. Download `Ghost-Stream-PPSA99460.zip` and `ps5stream-engine.elf` from the
+1. Download `Ghost-Stream-HS-1.0.2-HS1.zip` and `ps5stream-engine.elf` from the
    [latest release](../../releases/latest).
 2. Upload `ps5stream-engine.elf` in Payload Manager's web page. You don't need
    to run it. The app finds it in `local/ps5stream-engine/` and starts it itself.
