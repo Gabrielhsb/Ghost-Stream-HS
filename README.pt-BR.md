@@ -5,7 +5,7 @@ por **theghostonline** e modificado por **HS** em dezembro de 2026. Versão `1.0
 Ghost Stream 1.0.2, primeira versão HS. O que mudou:
 
 - Roda no firmware 14.42
-- Fica em português quando o console está em português
+- Em português ou inglês: segue o idioma do console, ou escolha em Ajustes > Idioma
 - A versão aparece no app, e `ghoststream-hs.elf` aparece na lista de processos
 
 Ele usa o mesmo ID do original, então substitui o app original. O visualizador do

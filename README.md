@@ -5,7 +5,7 @@ An edition of [Ghost Stream](https://github.com/theghostonline1/Ghost-Stream) by
 Stream 1.0.2, first HS release. What changed:
 
 - Runs on firmware 14.42
-- In Portuguese when the console is
+- In English or Portuguese: it follows the console, or pick one in Settings > Language
 - The version shows in the app, and `ghoststream-hs.elf` in process lists
 
 It uses the original's title ID, so it replaces the original app. The viewer for your
