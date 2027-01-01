@@ -18,12 +18,14 @@ export const rise = {
   gone: {opacity: 0, transition: transitions.exit},
 };
 
+// The margins put the smaller words on the baseline of the large ones.
 export function Wordmark() {
   return (
     <View className="flex-row items-end">
       <Text className="font-display text-[46px] text-snow tracking-[-0.5px]">Ghost </Text>
       <Text className="font-display text-[46px] text-rose tracking-[-0.5px]">Stream</Text>
-      <Text className="font-display text-[46px] text-snow tracking-[-0.5px]">-HS</Text>
+      <Text className="font-display text-[37px] text-snow mb-[2px] tracking-[-0.5px]">-HS</Text>
+      <Text className="font-display text-[20px] text-snow mb-[5px]">Edition</Text>
     </View>
   );
 }

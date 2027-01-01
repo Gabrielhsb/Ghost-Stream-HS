@@ -106,10 +106,15 @@ PLATES = {"signal": plate_signal, "violet": plate_violet}
 
 
 def sign(body, s):
-    """HS Edition's signature, in the plate's bottom right corner beside the ghost's hem."""
-    f = font("Archivo-ExtraBold", round(s * 6.0 / 64))
+    """The signature, in the plate's bottom right corner under the ghost's hem: HS with a small
+    Edition right against it, on one baseline."""
     layer = Image.new("RGBA", body.size, (255, 255, 255, 0))
-    ImageDraw.Draw(layer).text((s * 59.4 / 64, s * 57.8 / 64), "HS", font=f, anchor="rs", fill=(255, 255, 255, 235))
+    d = ImageDraw.Draw(layer)
+    x, y = s * 59.4 / 64, s * 57.8 / 64
+    for text, size in (("Edition", 2.9), ("HS", 5.0)):
+        f = font("Archivo-ExtraBold", round(s * size / 64))
+        d.text((x, y), text, font=f, anchor="rs", fill=(255, 255, 255, 235))
+        x -= d.textlength(text, font=f)
     return Image.alpha_composite(body, layer)
 
 
@@ -214,7 +219,7 @@ def mask_png(mask):
 
 def wordmark_parts(px_size):
     """"Ghost" in white, and "Stream" as two white masks (solid, and fading out to the right) the app
-    tints in its two colours."""
+    tints in its two colours. Then "-HS", a little smaller, with a small "Edition" against it."""
     s = 4
     f = font("Inter-Bold", px_size * s)
     probe = ImageDraw.Draw(Image.new("L", (1, 1)))
@@ -222,13 +227,18 @@ def wordmark_parts(px_size):
     asc, desc = f.getmetrics()
     h = asc + desc
 
-    def mask(text):
-        w = round(probe.textlength(text, font=f)) + 2 * s
+    def mask(*runs):
+        """Runs of (text, font) end to end on the wordmark's baseline."""
+        w = round(sum(probe.textlength(text, font=face) for text, face in runs)) + 2 * s
         m = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(m).text((0, 0), text, font=f, fill=255)
+        x = 0
+        for text, face in runs:
+            ImageDraw.Draw(m).text((x, asc), text, font=face, anchor="ls", fill=255)
+            x += probe.textlength(text, font=face)
         return m
 
-    ghost, store, hs = mask("Ghost"), mask("Stream"), mask("-HS")
+    ghost, store = mask(("Ghost", f)), mask(("Stream", f))
+    hs = mask(("-HS", font("Inter-Bold", round(px_size * 0.8) * s)), ("Edition", font("Inter-Bold", round(px_size * 0.5) * s)))
     ramp = Image.new("L", store.size)
     for x in range(store.width):
         v = round(255 * (1 - x / max(1, store.width - 1)))
