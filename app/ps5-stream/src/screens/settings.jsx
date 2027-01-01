@@ -6,7 +6,7 @@ import {useState} from 'react';
 import {View, Text, motion, AnimatePresence, transitions} from '@ps5-react/core';
 import {Icon, Segmented} from '../ui/kit.jsx';
 import {rise} from '../../ui.jsx';
-import {ABOUT, OPTIONS, ROWS, option} from '../../settings.js';
+import {ABOUT, OPTIONS, ROWS, lockedLive, option} from '../../settings.js';
 import {t} from '../../strings.js';
 import {COLOR, ROSE, VIOLET, px} from '../theme.js';
 
@@ -88,7 +88,7 @@ export function SettingsScreen({engine, settings, onPick}) {
       <View className="w-[712px] gap-[10px] pt-[8px]">
         {ROWS.map(row => (
           <motion.View key={row.key} variants={rise}>
-            <Row row={row} value={settings[row.key]} dim={live} onPick={onPick} onFocusRow={setRowKey} />
+            <Row row={row} value={settings[row.key]} dim={live && lockedLive(row.key)} onPick={onPick} onFocusRow={setRowKey} />
           </motion.View>
         ))}
       </View>

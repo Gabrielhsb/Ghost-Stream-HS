@@ -62,6 +62,7 @@ export function duration(sec) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`;
 }
 
+// `language` is only there to redraw the memoized text when it changes.
 /** LIVE with the breathing dot and the time on air, or the quiet state. */
 const StatusPill = memo(function StatusPill({phase, liveSec}) {
   if (phase === 'live') {
@@ -111,7 +112,7 @@ const Tab = memo(function Tab({tab, open, onFocus, onBlur, onEnter}) {
   );
 });
 
-export const TopBar = memo(function TopBar({tab, inTabs, onSelect, onEnter, phase, liveSec}) {
+export const TopBar = memo(function TopBar({tab, inTabs, onSelect, onEnter, phase, liveSec, language}) {
   const [focused, setFocused] = useState(null);
   const enter = key => { setFocused(key); onSelect(key); };
   const leave = key => setTimeout(() => setFocused(current => (current === key ? null : current)), 0);
@@ -129,12 +130,12 @@ export const TopBar = memo(function TopBar({tab, inTabs, onSelect, onEnter, phas
               <Pill focused={Boolean(focused) && inTabs} />
             </motion.View>
             {TABS.map(item => (
-              <Tab key={item.key} tab={item} open={item.key === tab} onFocus={enter} onBlur={leave} onEnter={onEnter} />
+              <Tab key={item.key} tab={item} open={item.key === tab} onFocus={enter} onBlur={leave} onEnter={onEnter} language={language} />
             ))}
           </View>
         </FocusScope>
         <View className="flex-1" />
-        <StatusPill phase={phase} liveSec={liveSec} />
+        <StatusPill phase={phase} liveSec={liveSec} language={language} />
         <View className="w-[6px]" />
         <Clock />
       </View>
