@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 HS
-// The interface's text in the console's language. The English text is the key, so anything without a
-// translation shows in English. To add a language, add a table to LANGUAGES.
+// The interface's text, in the language picked in Settings or the console's. The English text is the key, so anything without a
+// translation shows in English. To add a language, add a table to LANGUAGES and its choice to settings.js.
 import {DeviceInfo} from '@ps5-react/core';
 
 const PT = {
@@ -31,6 +31,8 @@ const PT = {
   'A moving test picture encoded on the CPU, no audio.': 'Uma imagem de teste em movimento, codificada na CPU, sem áudio.',
   'The first Mac to connect gets the stream.': 'O primeiro Mac a conectar recebe a transmissão.',
   'The Mac used last time gets it back.': 'O último Mac usado recebe a transmissão de novo.',
+  'Language': 'Idioma', 'Automatic': 'Automático',
+  'The console\'s language, or English if the app isn\'t translated to it.': 'O idioma do console, ou inglês se o app não tiver tradução para ele.',
   'Wired': 'Cabo', 'Tight': 'No limite',
   'Stop the stream to change settings': 'Pare a transmissão para mudar os ajustes',
   'Stop the stream first': 'Pare a transmissão primeiro',
@@ -67,20 +69,24 @@ const PT_PATTERNS = [
   [/^Capture didn't start at (.+?)( with PS VR2 in use)? \((.+)\)$/, (_, step, vr, code) => `A captura não iniciou em ${step}${vr ? ' com o PS VR2 em uso' : ''} (${code})`],
 ];
 
-const LANGUAGES = {pt: {text: PT, patterns: PT_PATTERNS}};
-const ENGLISH = {text: {}, patterns: []};
+const LANGUAGES = {en: {text: {}, patterns: []}, pt: {text: PT, patterns: PT_PATTERNS}};
 
-function systemTable() {
+function systemLanguage() {
   try {
-    return LANGUAGES[String(DeviceInfo.get().language || '').slice(0, 2).toLowerCase()] || ENGLISH;
+    return String(DeviceInfo.get().language || '').slice(0, 2).toLowerCase();
   } catch (err) {
-    return ENGLISH;
+    return 'en';
   }
 }
 
-const language = systemTable();
+let language = LANGUAGES.en;
 
-/** The text in the console's language, or as given when it has no translation. */
+/** Sets what t() answers in: a key of LANGUAGES, or 'auto' for the console's language. */
+export function setLanguage(choice) {
+  language = LANGUAGES[choice === 'auto' ? systemLanguage() : choice] || LANGUAGES.en;
+}
+
+/** The text in the current language, or as given when it has no translation. */
 export function t(text) {
   if (language.text[text]) return language.text[text];
   const hit = language.patterns.find(([pattern]) => pattern.test(text));

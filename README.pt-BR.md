@@ -24,6 +24,7 @@ codificador de vídeo do próprio console, então o jogo roda como sempre.
 Um PS5 com jailbreak e o Payload Manager. Testado no 13.60.
 
 O app aparece em português quando o idioma do PS5 é português.
+Para trocar, vá em Ajustes > Idioma.
 
 ## Instalação
 
